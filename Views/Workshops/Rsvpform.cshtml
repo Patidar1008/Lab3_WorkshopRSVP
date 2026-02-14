@@ -1,0 +1,35 @@
+﻿@model Lab3_WorkshopRSVP.Models.Rsvp
+
+@{
+    ViewData["Title"] = "RSVP Form";
+}
+
+<h1>RSVP Form</h1>
+
+<form asp-action="Confirm" asp-controller="Workshops" method="post">
+    @Html.AntiForgeryToken()
+
+    <div class="mb-3">
+        <label class="form-label">Full Name</label>
+        <input class="form-control" asp-for="FullName" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Workshop Title</label>
+        <select class="form-select" asp-for="WorkshopTitle">
+            <option>Routing Basics</option>
+            <option>EF Core Intro</option>
+            <option>Razor Essentials</option>
+        </select>
+    </div>
+
+    <div class="form-check mb-3">
+        <input class="form-check-input" asp-for="NeedsAccommodation" />
+        <label class="form-check-label" asp-for="NeedsAccommodation">
+            Needs Accommodation
+        </label>
+    </div>
+
+    <button type="submit" class="btn btn-success">Submit RSVP</button>
+    <a class="btn btn-outline-secondary" asp-action="Index">Cancel</a>
+</form>
