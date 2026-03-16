@@ -1,39 +1,31 @@
-﻿@model List<Lab3_WorkshopRSVP.Models.Rsvp>
+﻿@model IEnumerable<Lab3_WorkshopRSVP.Models.Rsvp>
 
 @{
     ViewData["Title"] = "Registrations";
 }
 
-<h1>Registrations</h1>
+<h2>Registrations</h2>
 
-@if (Model == null || Model.Count == 0)
-{
-    <div class="alert alert-info">No registrations yet.</div>
-}
-else
-{
-    <table class="table table-bordered table-striped">
-        <thead>
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Full Name</th>
+            <th>Email Address</th>
+            <th>Phone Number</th>
+            <th>Workshop Title</th>
+            <th>Needs Accommodation</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var rsvp in Model)
+        {
             <tr>
-                <th>#</th>
-                <th>Full Name</th>
-                <th>Workshop Title</th>
-                <th>Needs Accommodation</th>
+                <td>@rsvp.FullName</td>
+                <td>@rsvp.EmailAddress</td>
+                <td>@rsvp.PhoneNumber</td>
+                <td>@rsvp.WorkshopTitle</td>
+                <td>@(rsvp.NeedsAccommodation ? "Yes" : "No")</td>
             </tr>
-        </thead>
-        <tbody>
-            @for (int i = 0; i < Model.Count; i++)
-            {
-                <tr>
-                    <td>@(i + 1)</td>
-                    <td>@Model[i].FullName</td>
-                    <td>@Model[i].WorkshopTitle</td>
-                    <td>@(Model[i].NeedsAccommodation ? "Yes" : "No")</td>
-                </tr>
-            }
-        </tbody>
-    </table>
-}
-
-<a class="btn btn-primary" asp-action="RsvpForm">Add Another RSVP</a>
-<a class="btn btn-secondary" asp-action="Index">Back to Landing</a>
+        }
+    </tbody>
+</table>

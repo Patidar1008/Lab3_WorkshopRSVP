@@ -1,50 +1,44 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Lab3_WorkshopRSVP.Data;
 using Lab3_WorkshopRSVP.Models;
+using System.Linq;
 
 namespace Lab3_WorkshopRSVP.Controllers
 {
     public class WorkshopsController : Controller
     {
-        private static readonly List<Rsvp> _registrations = new();
+        private readonly ApplicationDbContext _context;
 
-        // GET: /Workshops
+        public WorkshopsController(ApplicationDbContext context)
+        {
+            _context = context;
+        }
+
         public IActionResult Index()
         {
             return View();
         }
 
-        // GET: /Workshops/RsvpForm
-        [HttpGet]
-        public IActionResult RsvpForm()
+        public IActionResult Register()
         {
-            var model = new Rsvp
-            {
-                WorkshopTitle = "Routing Basics"
-            };
-            return View(model);
+            return View();
         }
 
-        // POST: /Workshops/Confirm
         [HttpPost]
-        [ValidateAntiForgeryToken]
-        public IActionResult Confirm(Rsvp model)
+        public IActionResult Register(Rsvp rsvp)
         {
-            if (!ModelState.IsValid)
+            if (ModelState.IsValid)
             {
-                return View("RsvpForm", model);
+                return View("Thanks", rsvp);
             }
 
-            _registrations.Add(model);
-
-            ViewData["Message"] = $"Thanks for registering, {model.FullName}!";
-
-            return View(model);
+            return View(rsvp);
         }
 
-        // GET: /Workshops/Registrations
         public IActionResult Registrations()
         {
-            return View(_registrations);
+            var registrations = _context.Rsvps.ToList();
+            return View(registrations);
         }
     }
 }
